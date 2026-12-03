@@ -1,0 +1,80 @@
+{
+  "editor.formatOnSave": true,
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "terminal.integrated.cwd": "${workspaceFolder}",
+
+  "java.project.sourcePaths": ["backend/src/main/java", "backend/src/test/java"],
+  "java.project.referencedLibraries": ["backend/target/dependency/**/*.jar"],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": true,
+  "spring-boot.ls.java.home": "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath",
+
+  "python.defaultInterpreterPath": "${workspaceFolder}/ai-service/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}/ai-service"],
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.python",
+    "editor.formatOnSave": true
+  },
+
+  "eslint.workingDirectories": ["./frontend"],
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "tailwindCSS.experimental.classRegex": [
+    ["clsx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"],
+    "className\\s*=\\s*['\"`]([^'\"`]*)['\"`]"
+  ],
+  "tailwindCSS.includeLanguages": {
+    "javascript": "javascript",
+    "javascriptreact": "javascript"
+  },
+
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/target/classes": true,
+    "**/target/test-classes": true,
+    "**/.pytest_cache": true,
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/target": true,
+    "**/.venv": true,
+    "**/dist": true
+  },
+
+  "workbench.colorTheme": "Dark+",
+  "editor.minimap.enabled": true,
+  "editor.wordWrap": "on",
+  "breadcrumbs.enabled": true,
+
+  "sqltools.connections": [
+    {
+      "name": "H2 Timetable DB",
+      "driver": "H2",
+      "server": "localhost",
+      "port": 8082,
+      "database": "timetable",
+      "username": "sa",
+      "password": ""
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Complete Project",
+      "dependsOn": [
+        "Start AI Service (port 8000)",
+        "Start Spring Boot Backend (port 8080)",
+        "Start React Frontend (port 5173)"
+      ],
+      "dependsOrder": "sequence",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Start AI Service (port 8000)",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe",
+      "args": ["-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "options": {
+        "cwd": "${workspaceFolder}\\ai-service"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "services",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "INFO:.*Uvicorn running",
+          "endsPattern": "INFO:.*Application startup complete"
+        }
+      }
+    },
+    {
+      "label": "Start Spring Boot Backend (port 8080)",
+      "type": "shell",
+      "command": "java",
+      "args": [
+        "-jar",
+        "target\\timetable-backend-1.0.0.jar",
+        "--spring.profiles.active=h2",
+        "--server.port=8080",
+        "--logging.level.com.university=INFO",
+        "--logging.level.root=WARN"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}\\backend"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "services",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting TimetableApplication",
+          "endsPattern": "Started TimetableApplication"
+        }
+      }
+    },
+    {
+      "label": "Start React Frontend (port 5173)",
+      "type": "shell",
+      "command": "node",
+      "args": ["node_modules\\.bin\\vite", "--port", "5173", "--host", "localhost"],
+      "options": {
+        "cwd": "${workspaceFolder}\\frontend"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "services",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE",
+          "endsPattern": "Local:.*5173"
+        }
+      }
+    },
+    {
+      "label": "Build Spring Boot JAR",
+      "type": "shell",
+      "command": ".mvn\\apache-maven-3.9.9\\bin\\mvn.cmd",
+      "args": ["package", "-DskipTests"],
+      "options": {
+        "cwd": "${workspaceFolder}\\backend"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "group": "build",
+      "problemMatcher": "$java"
+    },
+    {
+      "label": "Run Python AI Tests",
+      "type": "shell",
+      "command": ".venv\\Scripts\\python.exe",
+      "args": ["-m", "pytest", "tests/", "-v"],
+      "options": {
+        "cwd": "${workspaceFolder}\\ai-service"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Build React Frontend",
+      "type": "shell",
+      "command": "node",
+      "args": ["node_modules\\.bin\\vite", "build"],
+      "options": {
+        "cwd": "${workspaceFolder}\\frontend"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Stop All Services",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": ["-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\stop-project.ps1"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

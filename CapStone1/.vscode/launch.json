@@ -1,0 +1,76 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Spring Boot (H2)",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "com.university.timetable.TimetableApplication",
+      "projectName": "timetable-backend",
+      "args": ["--spring.profiles.active=h2", "--server.port=8080"],
+      "vmArgs": "-Dspring.output.ansi.enabled=ALWAYS",
+      "cwd": "${workspaceFolder}/backend",
+      "presentation": {
+        "group": "backend",
+        "order": 1
+      }
+    },
+    {
+      "name": "Debug Spring Boot (MySQL)",
+      "type": "java",
+      "request": "launch",
+      "mainClass": "com.university.timetable.TimetableApplication",
+      "projectName": "timetable-backend",
+      "args": ["--server.port=8080"],
+      "vmArgs": "-Dspring.output.ansi.enabled=ALWAYS",
+      "cwd": "${workspaceFolder}/backend",
+      "presentation": {
+        "group": "backend",
+        "order": 2
+      }
+    },
+    {
+      "name": "Debug Python AI Service",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["app.main:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
+      "cwd": "${workspaceFolder}/ai-service",
+      "python": "${workspaceFolder}/ai-service/.venv/Scripts/python.exe",
+      "jinja": true,
+      "justMyCode": false,
+      "presentation": {
+        "group": "ai",
+        "order": 1
+      }
+    },
+    {
+      "name": "Run All Services (PowerShell)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": [
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\start-project.ps1"
+      ],
+      "console": "integratedTerminal",
+      "presentation": {
+        "group": "all",
+        "order": 1
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack Debug (AI + Backend)",
+      "configurations": ["Debug Python AI Service", "Debug Spring Boot (H2)"],
+      "presentation": {
+        "group": "all",
+        "order": 2
+      },
+      "stopAll": true
+    }
+  ]
+}
